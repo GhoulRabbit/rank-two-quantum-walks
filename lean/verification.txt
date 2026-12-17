@@ -1,0 +1,66 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Packet/Lift.lean  SHA-256 84d982ae29e8a908ec426c0670b0645a01219a659b563c219761477cb9eda1c5
+Packet/Seed.lean  SHA-256 ea9649d3b6397cd402549f32a93c4b24be9ed22fd7152b3b79806e0130044ae8
+Packet/Induction.lean  SHA-256 a56da9c02428d3a98c4e9bf0d58ace259649cc43b86afbb8383162736ecaa40b
+Packet/Gap.lean  SHA-256 1db2ec61b28372b949f63578333b2d7173b9bc148a9e0d709576c215c8c62b39
+Packet/Bounds.lean  SHA-256 ea026f0366b76e7a86885f1a548e42f7a6a4ced6eea523f8c16d89c6e5614c31
+Packet/Signature.lean  SHA-256 7dcd851dd619244cb84ae576efdd4c836bd053c023105f3b71b7675a90eb142b
+Packet/Residue.lean  SHA-256 9b2fe03bf3da2e9c85f602ee3f8082907da19be402ed560a1fbc3196505d96b0
+Packet/Marker.lean  SHA-256 a921e9f8c87c601e1ebbe1bd68a970aa646cd0450aec7005ddf07265babe5b7e
+Packet/Overlap.lean  SHA-256 fc13dca754113d67c32577b78e8e24096ae0d15d9d9a15aeb2a404298a8abb55
+Packet.lean  SHA-256 1933e366ca46b2f9ae3ef3d447b2bc51ae00efc4b3522e1f2405384008803b26
+
+TwoRows.grow_key  [Classical.choice, Quot.sound, propext]
+TwoRows.turn_key  [Classical.choice, Quot.sound, propext]
+TwoRows.hold_key  [Classical.choice, Quot.sound, propext]
+TwoRows.grow_forbidden  [Classical.choice, Quot.sound, propext]
+TwoRows.turn_forbidden  [Classical.choice, Quot.sound, propext]
+TwoRows.hold_forbidden  [Classical.choice, Quot.sound, propext]
+TwoRows.allIdx_spec  [Quot.sound, propext]
+TwoRows.masks_zero  [propext]
+TwoRows.checked_seed  [Quot.sound, propext]
+TwoRows.seed_range  [Quot.sound, propext]
+TwoRows.seed_pairs  [Quot.sound, propext]
+TwoRows.initial  [Classical.choice, Quot.sound, propext]
+TwoRows.lift_regular  []
+TwoRows.before_grow  [Classical.choice, Quot.sound, propext]
+TwoRows.before_turn  [Classical.choice, Quot.sound, propext]
+TwoRows.after_hold  [Classical.choice, Quot.sound, propext]
+TwoRows.starting  [Classical.choice, Quot.sound, propext]
+TwoRows.separation  [Classical.choice, Quot.sound, propext]
+TwoRows.spread  [Classical.choice, Quot.sound, propext]
+TwoRows.gap_one  [Classical.choice, Quot.sound, propext]
+TwoRows.gap  [Classical.choice, Quot.sound, propext]
+TwoRows.Bs_double  [Classical.choice, Quot.sound, propext]
+TwoRows.start_bounds  [Classical.choice, Quot.sound, propext]
+TwoRows.code_bounds  [Classical.choice, Quot.sound, propext]
+TwoRows.last_digit  [Classical.choice, Quot.sound, propext]
+TwoRows.common_part  [Quot.sound, propext]
+TwoRows.super_bound  [Classical.choice, Quot.sound, propext]
+TwoRows.signature_injective  [Classical.choice, Quot.sound, propext]
+TwoRows.keep_square  [Quot.sound, propext]
+TwoRows.odd_sq  [Quot.sound, propext]
+TwoRows.residue  [Quot.sound, propext]
+TwoRows.recover_seed  [Quot.sound, propext]
+TwoRows.bound_square  [Classical.choice, Quot.sound, propext]
+TwoRows.marked_gap  [Classical.choice, Quot.sound, propext]
+TwoRows.first_abs  [Classical.choice, Quot.sound, propext]
+TwoRows.seed_abs  [Classical.choice, Quot.sound, propext]
+TwoRows.seed_interval  [Classical.choice, Quot.sound, propext]
+TwoRows.marked_part  [Quot.sound, propext]
+TwoRows.offset_bounds  [Classical.choice, Quot.sound, propext]
+TwoRows.marked_injective  [Classical.choice, Quot.sound, propext]
+TwoRows.mark_from_tail  [Quot.sound, propext]
+TwoRows.tail_injective  [Classical.choice, Quot.sound, propext]
+TwoRows.opp_parity  [Classical.choice, Quot.sound, propext]
+TwoRows.opp_descend  [Classical.choice, Quot.sound, propext]
+TwoRows.tag_decode  [Quot.sound, propext]
+TwoRows.opp_unpack  [Classical.choice, Quot.sound, propext]
+TwoRows.opp_last  [Classical.choice, Quot.sound, propext]
+TwoRows.overlap_decode  [Classical.choice, Quot.sound, propext]
+
+9 proof modules, one aggregate import, 48 theorems.
+Exit status 0.

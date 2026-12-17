@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "How much can a rank-two quantum walk remember?"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/GhoulRabbit/rank-two-quantum-walks"
+url: "https://ghoulrabbit.github.io/rank-two-quantum-walks/"
+preferred-citation:
+  type: report
+  title: "How much can a rank-two quantum walk remember?"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/rank-two-quantum-walks/tree/v1.0"

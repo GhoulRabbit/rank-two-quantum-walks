@@ -1,0 +1,36 @@
+64 seed rows checked by signed sums. Key injectivity and X,Z exclusions hold.
+r=5 k=1 N=65536 characters, repeated signatures beyond the first: 0
+  bipartite order=262144  eta=0.00486563115318  scaled eta=1.24560157521
+r=6 k=1 N=262144 characters, repeated signatures beyond the first: 0
+  bipartite order=1048576  eta=0.00124447253655  scaled eta=1.27433987743
+r=6 k=2 N=262144 characters, repeated signatures beyond the first: 196
+r=7 k=2 N=1048576 characters, repeated signatures beyond the first: 0
+  bipartite order=4194304  eta=0.00123809599243  scaled eta=1.26781029625
+k=1  limiting scaled eta=1.28454942105
+k=2  limiting scaled eta=1.27778705192
+k=5  limiting scaled eta=1.27556814955
+ell=7  full divisor test, passing k among 1 through 13: [1, 2]
+All integer checks passed.
+Distinct new offsets at k=22, r=44: 282807
+Full signed offset transforms verified: 1048576 + 262144 entries.
+All 67108864 combined frequency choices covered.
+Discriminant residue to signed seed coefficient: [(5, 1), (13, -1), (21, -11), (29, 3), (37, 9), (45, 7), (53, -3), (61, 11), (85, 5), (101, -7), (109, -9), (125, -5)]
+Weighted lattice estimate d=1: 11.1189186425
+Weighted lattice estimate d=2: 83.3977454676
+All marker checks passed.
+Large-distance offsets: 522753   signature cases: 66048
+Direct diagonal transforms at r=6, signs and swaps checked: 262144
+Projection to 134 bits, j=33. Polar radical dimensions: [(1, 108), (3, 40), (5, 1)]
+Projection to 134 bits, j=36. Polar radical dimensions: [(0, 51), (2, 60), (4, 9), (6, 26)]
+Projection to 134 bits, j=56. Polar radical dimensions: [(0, 66), (2, 54), (4, 6)]
+Overlap lower estimate d=1: 74.3362938564
+Overlap lower estimate d=2: 563.2744243154
+All overlap checks passed.
+Connected row multisets tested: 2569
+Order, smaller side, canonical row masks, nullity, sorted degrees
+3 1 (1, 1) 1 (1, 1, 2)
+4 2 (1, 3) 0 (1, 1, 2, 2)
+4 2 (3, 3) 2 (2, 2, 2, 2)
+6 3 (3, 5, 7) 0 (2, 2, 2, 2, 3, 3)
+8 4 (3, 7, 12, 13) 0 (2, 2, 2, 2, 3, 3, 3, 3)
+Distinct bipartite rank-two graphs through order eight: 5

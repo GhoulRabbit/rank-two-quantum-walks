@@ -1,0 +1,1435 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\hypersetup{pdftitle={How much can a rank-two quantum walk remember?},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries How much can a rank-two quantum walk remember?\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+18 December 2026 \quad Version 1.0
+\end{center}
+
+\section*{Abstract}
+Consider a continuous-time adjacency walk for which the starting vertex
+gives exactly two different time-averaged distributions. On a connected
+graph of order $n$ their total variation distance is at least
+$(100/3-5\sqrt{2}\,\pi-o(1))/n$. For bipartite graphs we obtain
+the stronger bound $(800/3-165\pi/(2\sqrt{2})-o(1))/n$. Unequal class sizes force a
+stronger lower bound of order $n^{-1/3}$. We also give lower bounds
+of the same orders on the overlap, one minus the distance. Conversely, on two explicit sequences of orders,
+connected simple graphs with equal class sizes realize every
+prescribed scale between $1/n$ and $1$ up to absolute factors,
+both for distance and for overlap.
+One sequence is bipartite and the other nonbipartite. The lower
+bound comes from a decomposition into integral modes and quadratic
+pairs, followed by a weighted lattice count. We change one step of a
+Walsh recursion to separate the spectrum from its negative. By
+prescribing a discriminant residue with a bounded number of extra
+connection offsets, we can vary the distance without losing spectral
+simplicity. For nearly disjoint rows we separate the two diagonal
+entries on each plane and bound the interlayer couplings using
+quadratic trace forms.
+
+\section{Two starting distributions}
+
+Choose a starting vertex $u$ of a finite graph and a time uniformly in
+$[0,T]$. Measuring the continuous-time adjacency walk in the vertex
+basis gives, as $T\to\infty$, the row $M_{u,*}$ of the average mixing
+matrix
+\[
+ M_{uv}=\lim_{T\to\infty}\frac1T\int_0^T
+             |(\exp(itA))_{uv}|^2\,dt .
+\]
+Suppose there are just two possible rows. With equal prior probabilities
+for the two starting classes, a single measurement identifies the class
+with optimal success probability $(1+\eta)/2$, where
+$\eta=\tfrac12\sum_v |M_{uv}-M_{wv}|$ for vertices from different
+classes. Indeed, at each output one chooses the larger of its two
+probabilities. Rank two alone gives little indication of the size of
+this advantage.
+
+Coutinho and Guo asked in their published Open Problem 4.1
+\cite{cg} whether only finitely many graphs have rank-two average mixing.
+A November research note \cite{jiang} proved finiteness at bounded
+average degree and exhibited two-layer examples through order $256$.
+Liu \cite{liu} and Nistal \cite{nistal} constructed infinite families.
+A further construction \cite{spark} has overlap tending to zero.
+Kuprel \cite{kuprel} gave a test using closed walks and strong
+cospectrality, and showed that in the presence of a repeated eigenvalue
+rank two forces exactly two rows. For the original problem see A57
+\cite{oqp}. We ask how close the two distributions can be and which scales of
+separation occur.
+
+\begin{theorem}\label{th:main}
+For connected simple graphs with exactly two rows in $M$, let
+$\eta$ denote the distance above.
+\begin{enumerate}
+\item Along every sequence of orders tending to infinity,
+$\liminf n\eta\ge 100/3-5\sqrt{2}\,\pi>11.11$. For bipartite graphs
+$\liminf n\eta\ge 800/3-165\pi/(2\sqrt{2})>83.39$. For two classes of
+different sizes, $\min(\eta,1-\eta)=\Omega(n^{-1/3})$.
+For overlap the corresponding bounds on $\liminf n(1-\eta)$
+are $200-40\pi$ in general and $1600-330\pi$ for bipartite graphs.
+\item Let $4^{-r}\le u_r\le1$ be arbitrary. For every sufficiently
+large $r$, there is such a nonbipartite graph of order $128\cdot4^r$
+and a bipartite one of order $256\cdot4^r$, both with equal classes
+and simple spectrum. Their distances are equal and satisfy
+$\eta=\Theta(u_r)$ with absolute implied constants. A second pair
+of the same orders realizes $1-\eta=\Theta(u_r)$.
+\item There are also sequences of both kinds, of unbounded order,
+along which $\eta$ converges to a strictly positive constant.
+\end{enumerate}
+\end{theorem}
+
+For example, take $u_r=4^{-\gamma r}$ to realize $n^{-\gamma}$
+up to constants for every $0\le\gamma\le1$. One may also take
+$u_r=1/r$ or alternate between a constant and $4^{-r}$.
+
+Here is why the distinction in part 1 appears. Almost all eigenvalues
+occur in quadratic pairs. A small distance requires the two diagonal
+entries on most of the corresponding planes to be close. Their traces
+and couplings must then separate many different polynomials. Unequal
+classes force the couplings onto a much coarser lattice. For equal
+classes one can still exploit the spacing by integrating a weight over
+the possible traces and couplings.
+
+The distance is precisely the excess of $\operatorname{tr}M$ over one.
+The extreme traces were studied by Godsil, Guo and Sobchuk \cite{ggs}.
+Kang \cite{kang} proved the connected maximum conjecture and gave a
+diagonal lower bound in terms of spectral support. For equal classes $M_{uv}$ equals $(1+\eta)/n$ within each class
+and $(1-\eta)/n$ across classes. At $\gamma=1$ the second pair
+of graphs in part 2 has cross-class entries of order $n^{-2}$.
+The first pair has every diagonal entry equal to
+$1/n+\Theta(1/n^2)$. In particular the minimum trace over all connected
+graphs on these orders is at most $1+O(1/n)$.
+
+The lower bound in Theorem~\ref{th:main} uses exactly two rows. For
+simple spectrum the rank-two condition by itself places the rows on an
+affine line and a further argument would be needed to limit their number.
+Section~\ref{sec:lower} proves part 1. Sections~\ref{sec:coding}
+and~\ref{sec:limits} prove parts 2 and 3 and compute the limiting
+constants. Section~\ref{sec:singular} gives an alternative proof of
+the singular bipartite classification in \cite{jiang} and deduces
+balance on each class. Section~\ref{sec:orders} proves that
+the two class sizes are multiples of four above order six, and multiples
+of eight for bipartite graphs above order eight.
+
+\section{Two rows and a lower bound on their distance}\label{sec:lower}
+
+Let $A$ be the adjacency matrix of a finite simple graph and $E_\theta$
+its spectral projections. Time averaging kills the cross terms in the
+squared entries of $\exp(itA)$, giving
+\[
+ M=\sum_\theta E_\theta\circ E_\theta ,
+\]
+where $\circ$ denotes entrywise multiplication. We first explain why a
+question about the two rows of $M$ forces arithmetic restrictions on the
+spectrum of $A$.
+
+\begin{lemma}\label{lem:rows}
+Two vertices have the same row of $M$ exactly when they are strongly
+cospectral, that is, $E_\theta e_u=\pm E_\theta e_v$ for every $\theta$,
+with a separate sign allowed at each eigenvalue. If there are exactly two
+classes $S,T$, write $a=|S|$, $b=|T|$ and $n=a+b$. Then
+\[
+ M=\frac{J}{n}+\eta zz^{\mathsf T},\qquad
+ z=\frac{b\mathbf 1_S-a\mathbf 1_T}{\sqrt{nab}},
+ \qquad \eta=\operatorname{tr} M-1>0 .
+\]
+The total variation distance between the two rows is $\eta$.
+\end{lemma}
+\begin{proof}
+Take the tuple of outer products of $E_\theta e_u$ over all $\theta$.
+The tuples have Gram matrix $M$ in the direct sum of the matrix spaces
+with their trace inner products. Two equal Gram rows give two tuples at
+squared distance zero. Equality of real vector outer products is exactly
+equality up to sign. Since $\sum_v M_{uv}=\sum_\theta (E_\theta)_{uu}=1$,
+two distinct rows have rank two together. The column space is spanned by
+the two indicators. An orthonormal basis consists of $\mathbf 1/\sqrt n$
+and $z$. This gives the displayed formula by symmetry and positivity.
+For $u\in S,v\in T$, the row difference takes the values $\eta/a$ on $S$
+and $-\eta/b$ on $T$, as claimed.
+\end{proof}
+
+The Gram observation is standard \cite{gg,gs,kuprel}. For later use, if
+$\mathcal B_\theta$ is a real orthonormal eigenbasis at $\theta$, expanding
+each projection gives
+\begin{equation}\label{eq:products}
+ \operatorname{im}M
+ =\operatorname{span}\{f\circ g: f,g\in\mathcal B_\theta,\ \theta\in\operatorname{spec} A\}.
+\end{equation}
+Indeed $M$ is the sum of the outer products of the listed vectors, with
+ordered pairs. In particular every diagonal of $A^j$ lies in this space.
+
+The degree bound in the next lemma is the two-class case of the
+profile bound in \cite{jiang}. We need the integral structure of the
+whole conjugate plane, including the step size of the off-diagonal entry.
+
+\begin{lemma}\label{lem:planes}
+Suppose $S,T$ are the two strong cospectrality classes. All eigenvalues
+are integers or quadratic irrationals. Every eigenspace has dimension at
+most two, and a repeated eigenvalue is integral. Each conjugate pair of
+quadratic eigenvalues spans a plane with an orthonormal basis
+\[
+ x=\sigma/\sqrt a,\qquad y=\tau/\sqrt b,
+\]
+where $\sigma$ and $\tau$ take the values $\pm1$ on $S$ and $T$
+respectively and vanish elsewhere. On this plane $A$ has matrix
+\begin{equation}\label{eq:block}
+ \begin{pmatrix}u&c\sqrt{a/b}\\ c\sqrt{a/b}&w\end{pmatrix},
+ \qquad u,w,c\in\Z,\qquad 0\ne c\in(b/\gcd(a,b))\Z .
+\end{equation}
+A double eigenspace has a basis of the same form, with scalar matrix.
+\end{lemma}
+\begin{proof}
+On each class every vector in a fixed eigenspace has coordinates in a
+single sign pattern, since evaluation at different vertices in that class
+differs by at most a fixed sign. This gives the dimension bound. In
+dimension two the entire plane of the two patterns is present. Applying
+$A$ to a sign vector at one of its nonzero coordinates proves integrality.
+
+For a simple eigenvalue $\theta$, solve $(A-\theta I)f=0$ over
+$\Q(\theta)$. Each coordinate restriction of $f$ is either zero or a
+scalar multiple of a sign vector. Every embedding of $\Q(\theta)$ fixes
+the two sign patterns and gives a nonzero eigenvector at the conjugate
+eigenvalue. Distinct conjugates give orthogonal vectors in the same
+space of dimension at most two. A rational eigenvalue is an integer
+because the characteristic polynomial is monic over $\Z$. In degree two
+both patterns occur and their span is invariant. In unnormalized
+coordinates write
+\[
+ A\sigma=u\sigma+c'\tau,\qquad A\tau=c\sigma+w\tau .
+\]
+Reading entries shows that all four coefficients are integers. Symmetry
+gives $ac=bc'$, and $c=0$ would give integral eigenvalues.
+\end{proof}
+
+For the rest of this section put $p=n/2$, which need not be integral.
+We use three parameters of a quadratic plane. Up to the order of
+the two diagonal entries and the sign of the coupling, they give its
+whole matrix:
+\[
+ h_i=(u_i+w_i)/2,\qquad k_i=|u_i-w_i|,\qquad
+ v_i=|c_i|\sqrt{a/b},\qquad \Delta_i=k_i^2+4v_i^2 .
+\]
+The triple $(h_i,k_i,v_i)$ determines both roots. Two planes with
+the same triple would repeat an irrational eigenvalue.
+
+\begin{theorem}\label{th:bound}
+Let $m$ count the quadratic planes that do not contain the largest
+eigenvalue. For connected graphs with exactly two strong cospectrality
+classes, writing $g=\gcd(a,b)$, one has
+\[
+ m=p-O(n^{2/3}),\qquad |a-b|\le n-2m,\qquad g\ge2\sqrt m .
+\]
+If $a\ne b$, then $\eta=\Omega(n/g^2)$ and hence $\eta=\Omega(n^{-1/3})$.
+If $a=b$, then along every sequence with $n\to\infty$,
+\[
+ \liminf n\eta\ \ge\ \frac{100}{3}-5\sqrt{2}\,\pi,
+ \qquad
+ \liminf n\eta\ \ge\ \frac{800}{3}-\frac{165\pi}{2\sqrt2}
+ \quad\text{for bipartite graphs}.
+\]
+\end{theorem}
+\begin{proof}
+Let $\rho$ be the largest eigenvalue and $\bar d$ the mean degree.
+The all-ones vector gives $\rho\ge\bar d$, whence, counting multiplicities,
+\begin{equation}\label{eq:budget}
+ \sum_{\theta\ne\rho}\theta^2=n\bar d-\rho^2
+ \le \bar d(n-\bar d)\le n^2/4 .
+\end{equation}
+Here connectivity makes $\rho$ simple. The sum of the squares of $\ell$
+distinct integers is at least $\ell(\ell^2-1)/12$, by choosing the
+integers nearest zero. Integral multiplicities are at most two. Thus
+$O(n^{2/3})$ integral eigenvalues occur, with multiplicity. Discarding
+the plane containing $\rho$, if present, costs at most two more dimensions.
+
+\smallskip\noindent\textit{Three estimates.}
+The $m$ planes supply orthonormal systems on both classes, so
+$m\le\min(a,b)$. Their sign vectors sum to zero on their respective
+classes by orthogonality to a positive Perron vector constant on each
+class. Set $B=A[S,T]$ and $D=\sqrt{ab}/g$. Since $v_i$ is a positive
+multiple of $D$, centering the binary matrix gives
+\begin{equation}\label{eq:off}
+ mD^2\le\sum_{i=1}^m v_i^2
+ =\sum_{i=1}^m |x_i^{\mathsf T}(B-J_{a,b}/2)y_i|^2
+ \le \|B-J_{a,b}/2\|_F^2=ab/4 .
+\end{equation}
+Here $x_i,y_i$ are restricted to their nonzero classes. The inequality
+is Bessel's inequality for the orthonormal matrices $x_i y_i^{\mathsf T}$.
+This proves the assertion on $g$. Apply the same argument to $A[S,S]$
+and $A[T,T]$, including their diagonals in the centering. It gives
+\begin{equation}\label{eq:on}
+ \sum_{i=1}^m h_i^2
+ \le \tfrac12\sum_{i=1}^m(u_i^2+w_i^2)\le(a^2+b^2)/8 .
+\end{equation}
+
+For a unit eigenvector with squared mass $s$ on $S$, its square in
+\eqref{eq:products} contributes $(ns-a)^2/(nab)$ to $z^{\mathsf T}Mz$.
+The two spectral projections of \eqref{eq:block} give the masses
+$(1\pm k_i/\sqrt{\Delta_i})/2$. Summing the two contributions and
+dropping nonnegative terms from the other eigenspaces gives
+\begin{equation}\label{eq:contribution}
+ \eta\ge \sum_{i=1}^m
+ \left(\frac{(a-b)^2}{2nab}+\frac{n k_i^2}{2ab\Delta_i}\right),
+ \qquad
+ \sum_{i=1}^m k_i^2/\Delta_i\le p\eta .
+\end{equation}
+
+\smallskip\noindent\textit{Unequal classes.}
+Here $g\le |a-b|=O(n^{2/3})$ and $a,b\sim p$, so
+$D=\Omega(n^{1/3})$. For large $n$ there are at least $p/2$ indices with
+\[
+ |h_i|\le 3\sqrt p,\qquad v_i\le3\sqrt p,\qquad
+ k_i^2/\Delta_i\le 8\eta .
+\]
+Indeed the three exclusions cost at most $p/18,p/36,p/8$ indices,
+respectively, by \eqref{eq:on}, \eqref{eq:off} and \eqref{eq:contribution}.
+If $\eta\ge1/16$ the desired bound follows from $D^2=O(p)$.
+Otherwise $k_i^2\le64\eta v_i^2$ on the displayed set. Count the
+possible triples. The first entry is a half-integer, the second a
+nonnegative integer and the last a positive multiple of $D$. Hence
+\[
+ p/2\le O(\sqrt p)\,(1+O(\sqrt{p\eta}))\,O(\sqrt p/D).
+\]
+Since $D\to\infty$, this gives $\eta=\Omega(D^2/p)$ as asserted.
+
+\smallskip\noindent\textit{Equal classes.}
+Now $v_i$ is integral and $k_i>0$ since $u_i=w_i$ would give the
+integers $u_i\pm c_i$. A first estimate comes from
+$k_i^2/\Delta_i\ge 1/(1+4v_i^2)$. By Cauchy--Schwarz,
+\[
+ n\eta\ge \frac{2m^2}{m+4\sum_i v_i^2}
+ \ge \frac{2m^2}{m+p^2}.
+\]
+Equality asymptotically would require many planes with $k_i=1$ and
+nearly the same coupling magnitude. The available traces are too
+sparse for this. We count the possible pairs of traces and couplings
+with a weight that also charges large diagonal differences.
+
+Write $d=1$ for a general graph. We shall also use $d=2$ when
+the graph is bipartite. After omitting at most one more plane, we have
+\begin{equation}\label{eq:half}
+ \sum_i (h_i^2+2v_i^2)\le\frac{3p^2}{4d}.
+\end{equation}
+The case $d=1$ follows from \eqref{eq:off} and \eqref{eq:on}. In a
+bipartite graph every eigenvector at a nonzero eigenvalue has half its
+squared norm on each side, by orthogonality to the eigenvector obtained
+by reversing signs on one side. The two vectors of any quadratic
+plane have different masses on $S$ since $k_i>0$. If the fractions
+of $S,T$ on the first side are $\alpha,\beta$, respectively, then
+$s\alpha+(1-s)\beta=1/2$ holds for two distinct $s$, giving
+$\alpha=\beta=1/2$. We have such a plane for large $n$.
+
+Omit the plane containing $-\rho$ if still present. Orthogonality to
+the Perron vector and to its sign reversal makes every remaining
+$x_i,y_i$ sum to zero on each side separately. In \eqref{eq:off}
+and \eqref{eq:on} we may now subtract $1/2$ only at positions joining
+opposite sides. Half the positions remain zero, halving the squared
+norm bounds as in \eqref{eq:half}. Denote the remaining count by $m'$,
+so $m'/p\to1$ in either case.
+
+The $u_i$ all have the same parity. Read the equation
+$A[S,S]\sigma_i=u_i\sigma_i$ at a fixed vertex of $S$ modulo two.
+All signs become one. The same argument for $w_i$ and $c_i$ shows
+that all $k_i$ have one parity and all $v_i$ have one parity. For
+fixed $k$, $h_i$ ranges over $\mathbb Z+k/2$. Thus the points
+\[
+ (x,y)=(h_i/\sqrt p,v_i/\sqrt p),\qquad k_i=k,
+\]
+occupy distinct sites of a rectangular lattice of cell area $2/p$
+in the upper half-plane.
+
+For fixed $R,\lambda>0$ write $[u]_+=\max(u,0)$ and set
+\[
+ W_{p,k}(x,y)=\left[R-\lambda(x^2+2y^2)-
+                 \frac{k^2}{8\lambda(y^2+k^2/(4p))}\right]_+ .
+\]
+For each of the $m'$ points this is at least the expression inside
+the brackets. Equations \eqref{eq:contribution} and \eqref{eq:half} give
+\begin{equation}\label{eq:weight}
+ Rm'/p-\frac{3\lambda}{4d}-\frac{n\eta}{4\lambda}
+ \le \frac1p\sum_i W_{p,k_i}(h_i/\sqrt p,v_i/\sqrt p).
+\end{equation}
+Indeed the last charge divided by $p$ equals $k_i^2/(2\lambda\Delta_i)$.
+
+The supports lie in a fixed bounded region, with only bounded $k$
+for large $p$. Positivity requires
+$(1-2\lambda R/p)k^2<4R^2$. For each such $k\ge1$ the weight vanishes
+near $y=0$ uniformly for large $p$ and converges uniformly to the
+weight with denominator $8\lambda y^2$. Sum over the entire lattice
+for an upper bound. The Riemann sum for each $k$ tends to
+\[
+ \frac12\int_{\mathbb R}\int_0^\infty
+       [R-\lambda(x^2+2y^2)-k^2/(8\lambda y^2)]_+\,dy\,dx
+ =\frac{\pi}{8\sqrt2\,\lambda}[R-k]_+^2 .
+\]
+In fact $q=\sqrt{2\lambda}\,y-k/(\sqrt{8\lambda}\,y)$ increases from
+$-\infty$ to $\infty$. The even part of $dy/dq$ is
+$1/(2\sqrt{2\lambda})$. After rescaling $x$ by $\sqrt\lambda$ the
+remaining integral is that of $[R-k-x^2-q^2]_+$ over the plane.
+
+The bound decreases with $k$, so the odd sequence $1,3,5,\ldots$
+dominates either parity. Multiplying \eqref{eq:weight} by $4\lambda$
+and choosing $\lambda=2dR/3$ yields
+\begin{equation}\label{eq:penalty}
+ \liminf n\eta\ \ge\
+ \frac{4d R^2}{3}-\frac{\pi}{2\sqrt2}
+ \sum_{j\ge0}[R-(2j+1)]_+^2 .
+\end{equation}
+For $d=1$ take $R=5$, giving $16+4=20$ in the sum.
+For $d=2$ take $R=10$, giving $81+49+25+9+1=165$.
+\end{proof}
+
+\subsection{The other endpoint}\label{sec:complement}
+
+If the walk nearly identifies the starting class, most eigenvectors
+should have very little mass on one of the classes. The same lattice
+argument gives a lower bound on the overlap $1-\eta$, but the
+discrete variable is now the coupling.
+
+\begin{theorem}\label{th:upper}
+For connected graphs with exactly two starting distributions,
+\[
+ \liminf n(1-\eta)\ge 200-40\pi,\qquad
+ \liminf n(1-\eta)\ge 1600-330\pi\quad\text{in the bipartite case}.
+\]
+For unequal classes, $1-\eta=\Omega(n^{-1/3})$.
+\end{theorem}
+\begin{proof}
+Put $Z=\operatorname{diag}(z)$ for the unit contrast of
+Lemma~\ref{lem:rows}. In an orthonormal eigenbasis, the sum of squares
+of the entries of $Z$ within equal-eigenvalue blocks is $\eta$ by
+\eqref{eq:products} and its outer product expansion. The full squared
+norm is one. On a quadratic plane the diagonal values of $Z$ in the
+sign basis differ by $\sqrt{n/(ab)}$. Changing to the two eigenvectors
+makes the off-diagonal entry have magnitude
+$\sqrt{n/(ab)}\,v_i/\sqrt{\Delta_i}$, by the two-dimensional
+spectral projection formula. Thus
+\begin{equation}\label{eq:error}
+ 1-\eta\ge\frac{2n}{ab}\sum_i\frac{v_i^2}{k_i^2+4v_i^2}.
+\end{equation}
+Using $v_i\ge D$, $\sum_i k_i^2\le2\sum_i(u_i^2+w_i^2)\le(a^2+b^2)/2$
+and Cauchy--Schwarz gives
+\[
+ 1-\eta\ge \frac{2n}{ab}\frac{m^2}{4m+(a^2+b^2)/(2D^2)}.
+\]
+This is $\Omega(D^2/p)$ since $D^2=O(p)$. For unequal classes use
+$D=\Omega(n^{1/3})$ as before.
+
+For equal classes put $d=1$ or $2$ as in \eqref{eq:half}, with
+the same omission in the bipartite case. Set
+\[
+ x=h_i/\sqrt p,\qquad y=k_i/(2\sqrt p)>0.
+\]
+The mean of $x^2+y^2$ with divisor $p$ is at most $1/(4d)$ by
+the centered bounds for $u_i^2+w_i^2$. At fixed $v_i=v$ the ordered
+coordinates $u_i,w_i$ lie on a translate of $2\Z^2$. The linear
+transformation to $x$ and the signed version of $y$ has absolute
+determinant $1/(2p)$. Folding across $y=0$ therefore gives two
+lattices of cell area $2/p$, counting both even when they overlap.
+Each site in each lattice can be used at most once.
+
+Use the weight
+\[
+ [R-\lambda(x^2+y^2)-v^2/(4\lambda(y^2+v^2/p))]_+ .
+\]
+By \eqref{eq:error} its sum divided by $p$ is at least
+$Rm'/p-\lambda/(4d)-n(1-\eta)/(8\lambda)$. Again only bounded
+$v$ contribute for large $p$, since positivity implies
+$(1-4\lambda R/p)v^2<4R^2$. The two lattices give a joint upper
+bound tending, for each $v$, to
+\[
+ \int_{\mathbb R}\int_0^\infty
+ [R-\lambda(x^2+y^2)-v^2/(4\lambda y^2)]_+\,dy\,dx
+ =\frac{\pi}{4\lambda}[R-v]_+^2 .
+\]
+Here the change of variable is $q=\sqrt\lambda y-v/(2\sqrt\lambda y)$.
+Since $v$ has fixed parity, taking $\lambda=2dR$ gives
+\[
+ \liminf n(1-\eta)\ge 8dR^2-2\pi\sum_{j\ge0}[R-(2j+1)]_+^2.
+\]
+Choose $R=5d$.
+\end{proof}
+
+\section{Keeping the spectra apart}\label{sec:coding}
+
+Let $G$ be an elementary abelian two-group of order $N$ and write
+$\chi_x(y)=(-1)^{x\cdot y}$ for its real characters. A connection set
+$B\subset G$ defines the symmetric convolution matrix with entries
+$\mathbf 1_B(y+z)$. The eigenvalue on $\chi_x$ is the unnormalized
+Walsh coefficient $\widehat{\mathbf 1_B}(x)=\sum_y\chi_x(y)\mathbf 1_B(y)$.
+
+We use the character decomposition of abelian semi-Cayley graphs
+\cite{gao}. The finite examples of \cite{jiang} already use two
+copies of a binary group and a discriminant test modulo eight.
+Passing to a bipartite double requires an extra separation condition.
+An eigenvalue and its negative would coincide after sign reversal
+on the second copy of the spectrum. Write $C$ for the original
+adjacency matrix and $\mathcal A$ for that of the double, so
+\[
+ C=\begin{pmatrix}P&Q\\Q&R\end{pmatrix},
+ \qquad \mathcal A=\begin{pmatrix}0&C\\C&0\end{pmatrix}.
+\]
+The three blocks of $C$ are convolution matrices. At character $x$ we write
+\begin{equation}\label{eq:T}
+ T_x=\begin{pmatrix}u&v\\v&u+\delta\end{pmatrix},
+ \qquad t=2u+\delta,\qquad \Delta=\delta^2+4v^2 .
+\end{equation}
+The two eigenvalues are $(t\pm\sqrt\Delta)/2$.
+
+\begin{lemma}\label{lem:suff}
+Suppose $P,R$ have zero diagonal, all $v,\delta$ are odd and the pairs
+$(|t|,\Delta)$ are distinct over the characters. Both graphs are
+connected, have simple spectrum and have exactly two strong
+cospectrality classes. The smaller graph is nonbipartite. For both graphs,
+\begin{equation}\label{eq:eta}
+ \eta=\frac1N\sum_x\frac{\delta_x^2}{\Delta_x}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\Delta\equiv5\pmod8$, each quadratic is irreducible over $\Q$.
+The two roots are nonzero and have nonzero sum. If two blocks shared a
+root up to sign, their monic polynomials would agree up to $X\mapsto-X$.
+Their absolute traces and discriminants would then agree. Thus $C$ has
+simple spectrum and no two opposite eigenvalues. The double has the
+eigenvalues of $C$ with both signs, each once.
+
+Every component meets the first copy of $G$ since the row sum of $Q$ is
+the nonzero coefficient $v_0$. In the double we may also interchange
+the two sides. Translations and this interchange show that all components
+of each graph are isomorphic. Simplicity of the spectrum implies
+connectivity. A connected bipartite graph of positive order with an edge
+has opposite eigenvalues, excluding bipartiteness of $C$.
+
+A unit eigenvector on one block has squared masses
+$(1\pm\delta/\sqrt\Delta)/2$ on the two copies of $G$. Its coordinates
+have constant absolute value within each copy. The double gives the
+same masses, divided equally between its two sides. Thus each class
+of the double contains vertices on both sides. In both graphs the two
+copies are distinguished by the nonzero imbalance. Summing the squared
+contrast of the eigenvectors as in \eqref{eq:contribution} gives
+\eqref{eq:eta}. In the double the number of vectors and the order both
+double, leaving the ratio unchanged.
+\end{proof}
+
+The absolute value in this lemma is essential. Even when $C$ has simple
+spectrum, an eigenvalue and its negative give two independent eigenvectors
+at the same eigenvalue of $\mathcal A$. Their pointwise product can
+distinguish vertices within a layer. We arrange the signs before
+estimating the gaps.
+
+\subsection{An initial table and a change of multiplier}
+
+We adapt the two-bit recursion of Nistal \cite{nistal}. The initial group
+is $\F_2^6$. Interpret an element as its six-bit integer, starting with
+the least significant bit. The following hexadecimal masks specify
+$F_0,G_0:\F_2^6\to\{1,-1\}$ and a set $D\subset\F_2^6$. A set bit at index $y$ means a negative sign
+or membership in $D$, respectively.
+\begin{center}
+\begin{tabular}{ll}
+Negative signs of $F_0$ & \texttt{5f046ccf4e365058}\\
+Negative signs of $G_0$ & \texttt{877778887888788e}\\
+Set $D$                  & \texttt{3d3624ea819dd59e}
+\end{tabular}
+\end{center}
+In particular $F_0(0)=G_0(0)=1$ and $0\notin D$. Form the integers
+\[
+ a_0=-\widehat F_0/2,\quad b_0=-\widehat G_0/2,\quad
+ d_0=\widehat{F_0\mathbf 1_D}.
+\]
+For a row $(a,b,d)$ define the sign changes
+\[
+ X(a,b,d)=(a,-b,d),\quad Z(a,b,d)=(-a,b,-d),\quad
+ W(a,b,d)=(-a,-b,-d).
+\]
+The 64 rows have even $a_0,b_0$, $2\le|b_0|\le6$ and odd $d_0$ with
+$|d_0|\le11$. The keys $(a_0,b_0,|d_0|)$ are distinct. The row set is
+disjoint from its images under $X$ and $Z$. These small integer checks
+can be reproduced by the following complete loop, with $f_y,g_y$
+the two signs and $D_y$ the membership bit.
+\begin{quote}\small
+For $x=0,\ldots,63$, sum
+$(-f_y,-g_y,2f_yD_y)(-1)^{\operatorname{popcount}(x\,\&\,y)}$
+over $0\le y<64$ and divide all three coordinates by two. Check the
+ranges, insert the key in a set and reject a duplicate. After the
+loop, test the two signed images of every row against the row set.
+\end{quote}
+The Lean proof also evaluates these sums from the masks.
+
+Fix $1\le k<r$ and set $H=2^k$, $L=2^r$, $N=64L^2$. Append $r$
+two-bit groups to the initial group. On the two-bit input in the order
+$00,10,01,11$, use the multipliers
+\[
+ g=(1,1,1,-1),\qquad h=(1,-1,1,1).
+\]
+At every step, multiply the previous $F$ by $g$ in the new variable.
+Multiply the previous $G$ by $g$ as well, except at step $k$, where we
+use $h$. Then reverse the sign of $F$ at $(0,10)$ and that of $G$ at
+$(0,01)$, with the first argument the old zero. Both values are $1$
+before the reversal. Both functions stay positive at the origin.
+
+Let $D_j$ consist of the old seed set $D$, all coordinates on the first
+$\min(j,k)$ added groups, and zeros on all later groups up to $j$.
+Define $(a_j,b_j,d_j)$ by the same Walsh formulas as at the seed, using
+$D_j$. For the new character write $\alpha=\chi(10)$, $\beta=\chi(01)$.
+The Walsh transforms of $g,h$ divided by two give the last two rows
+of the table:
+\[
+\begin{array}{c|rrrr}
+(\alpha,\beta)&(+,+)&(-,+)&(+,-)&(-,-)\\ \hline
+ s& 1&1&1&-1\\
+ q& 1&1&-1&1
+\end{array}
+\]
+The update from a parent $(a,b,d)$ to a child is exactly
+\begin{equation}\label{eq:update}
+ a'=2sa+\alpha,\qquad b'=2s_* b+\beta,\qquad
+ d'=\begin{cases}2sd&j\le k,\\ d&j>k,\end{cases}
+ \qquad s_*=\begin{cases}q&j=k,\\ s&j\ne k.\end{cases}
+\end{equation}
+The two flipped points have old first coordinate zero, outside $D_{j-1}$.
+This explains why they contribute to $a',b'$ and leave the third
+coordinate unchanged apart from its stated multiplier.
+
+\begin{lemma}\label{lem:induction}
+At every level the keys $(a,b,|d|)$ are distinct. Before step $k$ the
+row set avoids its images under $X,Z$. From step $k$ onward it avoids
+its image under $W$.
+\end{lemma}
+\begin{proof}
+At a fixed level the parities of $a,b$ are independent of the row.
+Consequently $a',b'$ modulo four recover $\alpha,\beta$. With those
+signs, equality of two keys descends to equality of the parent keys.
+This proves the first assertion by induction.
+
+A change of sign of either child coordinate $a',b'$ reverses the
+corresponding letter $\alpha,\beta$, by the same congruences. Before
+step $k$, a collision under $X$ therefore reverses $\beta$. It descends
+to $X$ when $\alpha=1$, and to $Z$ when $\alpha=-1$. A collision under
+$Z$ reverses $\alpha$. It descends to $Z$ when $\beta=1$, and to $X$
+when $\beta=-1$.
+
+At step $k$ a collision under $W$ reverses both letters. When
+$\alpha=\beta$, $s$ changes sign and $q$ stays fixed, giving $X$ on
+the parents. When $\alpha\ne\beta$, $q$ changes sign and $s$ stays
+fixed, giving $Z$. This is the reason for the single use of $h$.
+
+In a later step both first coordinates use $s$ and $d$ stays fixed.
+If $s$ is unchanged, a $W$ collision descends to $W$. If $s$ changes
+sign, the parents have identical first two coordinates and opposite
+third coordinates. The key identifies the parent, which would force
+$d=0$. Its magnitude is a power of two times a nonzero odd integer.
+\end{proof}
+
+\subsection{An arithmetic test for a switch time}\label{sec:test}
+
+Use the negative sets of $F_r,G_r$ for $P,Q$. For $R$, toggle
+membership in the negative set of $F_r$ on $D_r$ and at the additional
+point $(0,01)$ of the last step. These sets are disjoint. At the extra
+point $F_r$ is positive. Neither diagonal connection set contains zero.
+For the terminal row $(a,b,d)$ and the last letter $\beta$, the actual
+entries are
+\begin{equation}\label{eq:real}
+ u=a+\tfrac N2\mathbf 1_{x=0},\qquad
+ v=b+\tfrac N2\mathbf 1_{x=0},\qquad \delta=d+\beta.
+\end{equation}
+Toggling at $y$ changes the indicator by $F_r(y)$, giving the last
+identity. All three integers in \eqref{eq:real} are odd. The recursion
+also gives
+\begin{equation}\label{eq:range}
+ L+1\le |b|\le 7L-1,\qquad
+ d/H\in\{\pm1,\pm3,\pm5,\pm7,\pm9,\pm11\}.
+\end{equation}
+Indeed $2|b|-1\le|b'|\le2|b|+1$ at each step. At zero,
+$|v|\ge32L^2-7L+1$. The zero character is therefore distinguished by
+$|v|$, and also by $\Delta$ since $H<L$.
+
+\begin{lemma}\label{lem:decoding}
+If two characters have the same $(|t|,\Delta)$ and the same $|v|$,
+they coincide.
+\end{lemma}
+\begin{proof}
+We can restrict to nonzero characters. Use subscripts $1,2$ for the two
+sets of data and let $t_2=\varepsilon t_1$ with $\varepsilon=\pm1$.
+We know $|\delta_2|=|\delta_1|$. The congruence
+$\delta_i\equiv t_i-2\pmod4$ implies $\delta_2=\varepsilon\delta_1$,
+since opposite odd integers differ modulo four. Thus $u_2=\varepsilon u_1$.
+As $d_i\equiv H\pmod4$, we have $\beta_2=\varepsilon\beta_1$ and
+$d_2=\varepsilon d_1$. The last step has an odd parent $b$, so
+$v_i\equiv2+\beta_i\pmod4$. This gives $v_2=\varepsilon v_1$.
+Lemma~\ref{lem:induction} excludes the negative sign and identifies
+the character for the positive sign.
+\end{proof}
+
+Here is a sufficient arithmetic test using integers of much smaller
+size than the graph. Put $\ell=r-k$.
+\begin{theorem}\label{th:test}
+The signatures $(|t|,\Delta)$ are pairwise distinct in either of the
+following regimes.
+\begin{enumerate}
+\item $r\ge 2k+3$.
+\item $\ell\ge7$ and there are no integers $w,m,c$ with
+\begin{equation}\label{eq:divisor}
+ 4\cdot2^\ell<w<28\cdot2^\ell,\qquad
+ 1\le |m|\le11,\quad |c|\le11,\qquad
+ w\mid m(2^k c+1).
+\end{equation}
+\end{enumerate}
+For every fixed $\ell\ge7$ the second regime contains an infinite
+arithmetic progression of $k$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:decoding} it suffices to exclude equality of
+discriminants at distinct magnitudes $V>V'$ of $v$. Both characters
+are nonzero. The range of $\delta^2$ has width at most
+\[
+ (11H+1)^2-(H-1)^2=120H^2+24H .
+\]
+In the first regime, $L\ge8H^2$, so odd parity gives
+\[
+ 4(V^2-V'^2)\ge16(V'+1)\ge16(L+2)>120H^2+24H .
+\]
+The strict inequality follows from $H^2-3H+4>0$.
+
+In the second regime write $E=\beta d/H$ so that
+$\delta^2=(HE+1)^2$, and likewise for $E'$. Equality implies
+\begin{equation}\label{eq:factor}
+ (V-V')(V+V')=H m (Hc+1),\qquad
+ m=(E'-E)/2,\quad c=(E'+E)/2 .
+\end{equation}
+These are integers with the indicated bounds and $m\ne0$. One of the
+two factors on the left is twice an odd integer. Hence the other is
+divisible by $H/2$. If $V-V'\ge H/2$, then
+$4(V^2-V'^2)\ge4H(L+1)>120H^2+24H$ since $L\ge128H$.
+In the remaining case put $V+V'=Hw/2$ and $V-V'=2u_0$.
+By \eqref{eq:range}, $4\cdot2^\ell<w<28\cdot2^\ell$.
+Now \eqref{eq:factor} gives $u_0w=m(Hc+1)$, contradicting
+\eqref{eq:divisor}'s exclusion.
+
+For the progression, put $B=28\cdot2^\ell$ and take $k+4$ a positive
+multiple of $B!$. Then $2^{k+4}\equiv1$ modulo every odd integer at
+most $B$, by Euler's theorem. If \eqref{eq:divisor} held, the odd part
+of $w$ would divide $m(c+16)$ after multiplication by $16$. The power
+of two in $w$ already divides $m$. Thus $w$ divides the nonzero integer
+$m(c+16)$, of magnitude at most $297$. This contradicts
+$w>4\cdot2^\ell\ge512$.
+\end{proof}
+
+The two factors in \eqref{eq:factor} play different roles. The following
+failure outside the stated ranges illustrates the size of the issue.
+With $r=6$, $k=2$, and character labels in little-endian order
+(the seed in the bottom six bits, then the successive two-bit letters),
+we get
+\[
+\begin{array}{r|rrr|rr}
+ x&u&v&\delta&t&\Delta\\\hline
+ 15396&-329&-73&45&-613&23341\\
+ 35348&-321& 75&29&-613&23341
+\end{array}
+\]
+Both quadratics coincide. The product of two corresponding eigenvectors
+is a nontrivial character on each copy with a nonzero multiplier,
+since both off-diagonal entries are nonzero. It adds a direction to
+the two already supplied by the squares, by \eqref{eq:products}.
+Consequently these parameters actually give rank greater than two.
+
+\subsection{Prescribing a residue with a bounded number of offsets}
+\label{sec:marker}
+
+If $H^2$ is much larger than $L$, the error from comparing two
+different values of $|d_0|$ is too large for the first gap argument.
+Suppose instead that the discriminant reveals $d_0$ modulo a fixed
+integer. Then the leading $H^2d_0^2$ is the same on both sides,
+and we only need to absorb an error of order $H$. The task is to
+encode this residue in a simple graph. An integer linear combination
+of characters would allow repeated offsets and arbitrary signs. A
+small supply of additional coordinates removes both restrictions.
+
+\begin{lemma}\label{lem:program}
+Let $k\ge1$ and $r-k\ge16$. Write $\xi$ for the seed frequency
+and $\zeta$ for the frequency on the last four two-bit groups.
+Let
+\[
+ \Phi(\xi,\zeta)=\sum_{(y,z)\in U} c_{y,z}\chi_\xi(y)\chi_\zeta(z),
+ \qquad c_{y,z}\in\Z ,
+\]
+where $y$ is a six-bit seed and $z$ has eight bits. There is a set
+$J$ of at most $63^2|U|$ distinct nonzero offsets, disjoint from $D_r$,
+such that, at every frequency $x$,
+\[
+ \widehat{F_r\mathbf 1_J}(x)\equiv \Phi(\xi,\zeta)\pmod{64}.
+\]
+\end{lemma}
+\begin{proof}
+Use the second input bit of each of groups $k+1,\dots,k+12$.
+In this twelve-dimensional binary space choose $63$ six-dimensional
+subspaces meeting pairwise only at zero. For example, identify it
+with $\F_{64}^2$ and take the graphs $w\mapsto jw$ of multiplication
+by distinct field elements. On the nonzero elements of each such
+subspace, the sum of any character is $63$ or $-1$. Both give $-1$
+modulo $64$.
+
+For a fixed $(y,z)$ put these two words at the indicated ends of an
+offset, put a nonzero subspace vector in the twelve chosen positions
+and put zeros elsewhere. This forces the offset outside $D_r$.
+The value of $F_r$ is a constant $e_{y,z}\in\{1,-1\}$ on all these
+offsets. Indeed each auxiliary letter is $00$ or $01$, both with
+multiplier one. Even when $y=0$ the first nonzero letter is $01$,
+where $F$ has no sign reversal. On reaching the last four letters
+the prefix is already nonzero. Thus $e_{y,z}$ is $F_0(y)$ times the
+four final multipliers. Take the nonzero vectors of the first
+$m_{y,z}$ subspaces, with
+\[
+ 0\le m_{y,z}<64,\qquad m_{y,z}\equiv-e_{y,z}c_{y,z}\pmod{64}.
+\]
+This realizes the required coefficient. Different end words give
+disjoint sets, so the union has the stated size.
+\end{proof}
+
+\begin{theorem}\label{th:marker}
+For all $k\ge22$ and $r-k\ge22$ one can replace the extra single
+offset of \eqref{eq:real} by a set of at most
+$B=(256+63)63^2$ offsets, leaving $D_r$, $P$ and $Q$ unchanged,
+so that the signatures $(|t|,\Delta)$ are pairwise distinct.
+\end{theorem}
+\begin{proof}
+Start at zero and apply the last four updates $b\mapsto 2sb+\beta$.
+Call the result $V=V(\zeta)$. Then $v\equiv V\pmod{16}$ even at
+the trivial character. The value $V$ is odd and is an integral
+linear combination of characters, since $2s$ is the transform of
+$g$ and products of characters are characters. Let $\beta$ now refer
+to the very last letter. Use Lemma~\ref{lem:program} with
+\[
+ \Phi(\xi,\zeta)=\beta(2V^2-1-2d_0(\xi)).
+\]
+The first term $\beta(2V^2-1)$ uses at most $256$ characters on the
+last four groups. The remaining term uses at most $63$ since
+$0\notin D$. Toggle the resulting $J$ in addition to $D_r$, starting
+from the negative set of $F_r$. The difference is now $\delta=d+e$,
+where $e=\widehat{F_r\mathbf 1_J}(x)$ and $|e|\le B$.
+
+Write $M_0=1-2d_0$ and $z=V^2-1$. Then $M_0\equiv-1\pmod4$ and
+$8\mid z$. Since $64\mid H$,
+\begin{equation}\label{eq:marker}
+ \delta\equiv\beta(M_0+2z)\pmod{64},\qquad
+ \Delta\equiv M_0^2+4\pmod{128}.
+\end{equation}
+Indeed $v^2\equiv V^2\pmod{32}$ and the correction terms in the
+discriminant are $4z(M_0+1)+4z^2$, both divisible by $128$.
+For two equal discriminants, the two $M_0$ values have squares
+congruent modulo $128$. Their sum is twice an odd integer, so their
+difference is divisible by $64$. Both lie between $-21$ and $23$.
+This recovers the signed seed coefficient $d_0$.
+
+In particular the two $|d|$ values are the same, equal to $H|d_0|$.
+The corresponding squares $\delta^2$ differ by at most
+$4H|d_0|B\le44HB<16L$. Here $2B<2^{22}$ and $44B<16\cdot2^{22}$.
+Different odd magnitudes of $v$ would give a difference greater
+than $16L$ in $4v^2$ by \eqref{eq:range}. Thus $|v|$ is the same,
+which also separates the trivial character.
+
+Finally suppose the two traces agree up to $\varepsilon=\pm1$.
+As in Lemma~\ref{lem:decoding}, equality in magnitude of the odd
+differences and congruence $\delta\equiv t-2\pmod4$ give
+$\delta_2=\varepsilon\delta_1$ and $u_2=\varepsilon u_1$.
+Now $\delta\equiv-\beta\pmod4$, so $\beta_2=\varepsilon\beta_1$
+and $v_2=\varepsilon v_1$. The difference $d_2-\varepsilon d_1$
+is divisible by $H$ and has magnitude at most $2B<H$. It vanishes.
+For nontrivial characters Lemma~\ref{lem:induction} now excludes
+the negative sign and gives equality of the characters.
+\end{proof}
+
+\section{How much of the start survives}\label{sec:limits}
+
+Write $\eta_{r,k}$ for the common distance in the two graphs whenever
+the signatures separate. The number of vertices is either $128L^2$ or
+$256L^2$. Use either the single extra offset of Theorem~\ref{th:test}
+or the bounded set of Theorem~\ref{th:marker}. In both cases
+\begin{equation}\label{eq:comparison}
+ \frac1{2000}\frac{H^2}{L^2}
+ \le \eta_{r,k}\le 34\,\frac{H^2}{L^2}.
+\end{equation}
+Indeed the added term in $\delta$ has magnitude at most $H/2$.
+Thus $H/2\le|\delta|\le 11.5H$, and all $|v|\ge L+1$.
+For the lower estimate omit the exceptional character, use
+$|v|<7L$ elsewhere and bound $\Delta$ by
+$(11.5^2+196)L^2$. The omitted fraction is $1/N$.
+
+For $r\ge45$ take
+\[
+ \ell=\min\{r-1,\max\{22,\lfloor\log_4(1/u_r)\rfloor\}\},
+ \qquad k=r-\ell.
+\]
+For $k\le21$ we have $r\ge2k+3$, so the single offset works.
+For $k\ge22$ use Theorem~\ref{th:marker}. In either case
+$4^{-22}u_r\le4^{-\ell}\le4u_r$. Since $H^2/L^2=4^{-\ell}$, this
+proves part 2 of Theorem~\ref{th:main}. For a strictly positive limit
+we can fix $\ell\ge22$ and take all large $r$. With the single offset
+we can even fix any $\ell\ge7$ along the arithmetic progression of
+Theorem~\ref{th:test}. We next compute the limits, which also depend
+on the signs of the initial off-diagonal entries.
+
+\subsection{Counting the off-diagonal entries}
+
+Fix a seed row, put $c=|b_0|$ and let $\sigma$ denote the sign of $b_0$.
+There are $4^r=L^2$ extensions. Their virtual magnitudes are
+\[
+ B_j=(c-1)L+2j+1,\qquad 0\le j<L.
+\]
+The counts with $b_r=B_j$ and $b_r=-B_j$, respectively, are
+\begin{equation}\label{eq:count}
+ (n_j^+,n_j^-)=
+ \begin{cases}
+  (j+1,j)&\sigma=+,\\
+  (L-j-1,L-j)&\sigma=- .
+ \end{cases}
+\end{equation}
+To see this, suppose the two counts at one magnitude $B$ are $(p,m)$.
+The four letters send them to
+$(p+m,2m)$ at $2B-1$ and $(2p,p+m)$ at $2B+1$.
+This rule holds at the exceptional step as well. The two letters with
+$\beta=-1$ exchange their roles there. The claim follows by induction,
+starting at $L=1$.
+
+For comparison, the $16$-entry seed of Nistal \cite{nistal} contains
+$b_0=0$. After one step each such frequency produces two occurrences
+of $1$ and two of $-1$. Apply \eqref{eq:count} to each of these four
+branches. Together they give order $L$ occurrences of magnitude one.
+The other seed magnitudes are at least two, and the diagonal difference
+in that construction is odd and bounded by five in magnitude. Thus
+\eqref{eq:eta} for its ordinary graph gives $\Theta(1/L)$. The upper
+bound follows by summing $O(L)/(1+j^2)$ over the odd magnitudes
+and dividing by the layer size. Its exceptional zero frequency affects
+only one summand. Avoiding zero and unit seed magnitudes in the present
+construction removes this contribution.
+
+\begin{proposition}\label{prop:limit}
+Define $f_+(x)=2x$ and $f_-(x)=2(1-x)$. For a sequence of separating
+parameters with $r\to\infty$ and $k\to\infty$, suppose $H/L\to\tau$.
+Then
+\begin{equation}\label{eq:limit}
+ \frac{L^2}{H^2}\eta_{r,k}\ \longrightarrow\
+ \frac1{64}\sum_{\rm seed}
+ \int_0^1\frac{ f_\sigma(x)d_0^2}
+ {4(c-1+2x)^2+\tau^2 d_0^2}\,dx.
+\end{equation}
+For fixed $k$ and the single offset, take $\tau=0$ and replace $d_0^2$ in the numerator
+by $d_0^2+H^{-2}$.
+\end{proposition}
+\begin{proof}
+For a nonexceptional character the scaled summand is
+\[
+ \frac{(\delta/H)^2}{4(b/L)^2+(H/L)^2(\delta/H)^2}.
+\]
+The same expression with virtual $b$ at the zero character changes
+the mean by $O(1/N)$, by the uniform upper estimate used in
+\eqref{eq:comparison}. When $H\to\infty$, $(\delta/H)^2=d_0^2+O(1/H)$
+uniformly. Since $c\ge2$, all denominators stay away from zero.
+Equation~\eqref{eq:count} now gives the midpoint Riemann sum for
+\eqref{eq:limit}, with $x_j=(j+1/2)/L$.
+
+For fixed $k$ with the single offset, expand $(\delta/H)^2=d_0^2+H^{-2}+2d\beta/H^2$.
+The denominator can first be replaced uniformly by $4(b/L)^2$ with
+an error tending to zero. To cancel the cross term, hold the prefix
+through level $k$ fixed, so that $d$ is fixed. At any one terminal
+magnitude the opposite signs of $b$ give opposite $\beta$ by the
+congruence $b\equiv2+\beta\pmod4$. Applying \eqref{eq:count} to the
+remaining letters, the two counts differ by one. There are $2^{r-k}$
+magnitudes among $4^{r-k}$ continuations, so the residual mean tends to
+zero. This proves the fixed-$k$ assertion.
+\end{proof}
+
+For example, with $\tau=0$ the two integrals without the constant
+numerator factor are
+\[
+ I_+(c)=\frac18\left(\log\frac{c+1}{c-1}-\frac2{c+1}\right),\qquad
+ I_-(c)=\frac18\left(\frac2{c-1}-\log\frac{c+1}{c-1}\right).
+\]
+In particular $I_+(c)<I_-(c)$, since the negative branch gives more
+weight to the smaller magnitudes.
+
+\subsection{Making the two rows nearly disjoint}\label{sec:opposite}
+
+The construction in \cite{spark} gives an example close to the other
+endpoint. In its notation the diagonal difference $|D_s|$ is uniformly
+of order $2^{16r}$ and $|C_s|\le 2^{6r+4}$. Its cross-layer set has
+size $\Theta(2^{6r})$: it starts with the positive set of a bent sign
+on $6r+4$ bits, with $O(2^{4r})$ changes. The calculation of
+\eqref{eq:eta} for the ordinary graph only needs the simple spectrum
+and the two distinct layers. Parseval then gives
+$1-\eta=\Theta(2^{-26r})=\Theta(n^{-13/16})$ for this example.
+
+We now reach the inverse-order bound and prescribe the rate at which
+the overlap goes to zero. We keep the diagonal difference large at
+every frequency. Then the number of cross-layer offsets controls the
+overlap through Parseval. The difficulty is that one large Fourier
+coefficient can still spoil the simplicity of the spectrum.
+
+\begin{theorem}\label{th:reverse}
+For every $r\ge64$ and every real $1\le M_*\le L^2$, where $L=2^r$,
+there are two graphs of the types and orders in Theorem~\ref{th:main},
+part 2, with equal distances and
+\[
+ 1-\eta=\Theta(M_*/L^2),\qquad 1-\eta<1/2 .
+\]
+The implied constants are absolute.
+\end{theorem}
+\begin{proof}
+Use $N=64L^2$ and the block notation of \eqref{eq:T}. We now call
+the second diagonal entry $w$, so $\delta=w-u$. Both layers have
+new initial signs. Take $F_0$ to be the product of three copies of
+$g$ on the six bits, and $G_0=-F_0$ except that $G_0(0)=1$.
+Then $a_0=\pm4$ and $b_0=-a_0-1$. Use the ordinary update
+$a'=2sa+\alpha$, $b'=2sb+\beta$ at every step, with the same
+flips on the input side as before. Use the final negative sets for
+the two diagonal blocks, adding the final offset $(0,01)$ to the
+first. It has positive $F_r$ sign. Thus
+\[
+ u=a_r+\beta+(N/2)\mathbf 1_{x=0},\qquad
+ w=b_r+(N/2)\mathbf 1_{x=0}.
+\]
+Here $u$ is even and $w$ odd. From $7\le|a_0-b_0|\le9$ and
+$|\alpha-\beta|\le2$ we get
+\begin{equation}\label{eq:large}
+ 5L+1\le|\delta|\le11L-1 .
+\end{equation}
+The trace at the trivial character has larger magnitude than all
+others since $|a_r|<5L$ and $|b_r|<6L$.
+
+\smallskip\noindent\textit{Eight bits in the coupling.}
+Reserve the six seed bits and the final two bits. Let $e_1,\ldots,e_8$
+be their coordinate vectors, and put $e_0=0$. On twenty other bits
+choose $256$ ten-dimensional subspaces meeting pairwise only at zero
+by the field construction in Lemma~\ref{lem:program}. For $0\le i\le8$
+take the nonzero vectors of the first $2^i$ subspaces and translate
+them by $e_i$. Their union $C_0$ lies in a space $U$ of dimension
+$28$ and has size $B_0=511\cdot1023$.
+
+The cross-layer connection set will consist of $C_0$ and a disjoint
+set whose character sums are divisible by $1024$. Its coefficient $v$
+therefore satisfies
+\begin{equation}\label{eq:bits}
+ v\equiv-\left(1+\sum_{i=1}^8 2^i\chi_x(e_i)\right)\pmod{1024}.
+\end{equation}
+The residue has a fixed odd value modulo four and so is determined
+by $|v|$. The expression in parentheses lies between $-509$ and
+$511$, and it recovers all eight bits by uniqueness of binary
+expansion after subtracting it from $511$.
+
+Suppose two signatures agree and $|v|$ is the same. Then $|w-u|$
+and $|w+u|$ are the same. The two ordered pairs $(u,w)$ agree up to
+simultaneous negation and interchange. Parity excludes interchange.
+The last letter is known by \eqref{eq:bits} and $w\equiv 2+\beta\pmod4$,
+excluding negation. After removing the known shifts the pairs
+$(a_r,b_r)$ agree. At every step their residues modulo four determine
+both letters from the parities of their parents. These parities are
+fixed at each level, including level zero. Descent recovers the entire
+word since the seed bits were already known.
+
+\smallskip\noindent\textit{Sparse cross-layer sets.}
+Suppose $M_*\le L$. Choose $j$ by rounding $\log_2 M_*$ down and
+clamping it to $[10,r-8]$. Put $m=2^j$, so $m=\Theta(M_*)$.
+We need $m$ extra offsets with all nontrivial character sums bounded
+in magnitude by $\sqrt L$ and all sums divisible by $1024$.
+For $m\le\sqrt L$ a subspace of dimension $j$ suffices.
+
+For $m>\sqrt L$ we use a quadratic trace construction, as in
+\cite[Section 2]{gv}. In $K=\F_{2^j}$ take the $m$ points
+\[
+ (x,x^3,x^5,x^9,x^{17}),\qquad x\in K .
+\]
+Project onto $2r+6$ binary coordinates retaining the entire first
+coordinate in $K$. This is possible since $5j\ge2r+6$. A nontrivial
+character on the target pulls back to a nontrivial character on
+$K^5$. Its sum on the points is
+\[
+ S=\sum_{x\in K}(-1)^{Q(x)},\qquad
+ Q(x)=\operatorname{Tr}_{K/\F_2}
+ \left(a_0x+\sum_{i=1}^4 a_i x^{2^i+1}\right)
+\]
+with coefficients not all zero. This uses the nondegenerate trace
+pairing. The purely linear case gives zero. Otherwise the radical of
+the polar form $Q(x+h)+Q(x)+Q(h)$ consists of $h$ satisfying
+\[
+ \sum_{i=1}^4\left(a_i h^{2^i}+(a_i h)^{2^{j-i}}\right)=0 .
+\]
+Indeed this is the coefficient pairing with $x$ under the trace,
+using invariance under squaring. Raising to the sixteenth power gives
+\[
+ \sum_{i=1}^4\left(a_i^{16}h^{2^{i+4}}+(a_i h)^{2^{4-i}}\right)=0 .
+\]
+The largest index with $a_i\ne0$ gives a nonzero leading coefficient.
+Hence the radical has size at most $256$. In $S^2$ substitute $x+h$
+for the second summation variable. Orthogonality gives $m$ times
+the sum of $(-1)^{Q(h)}$ on the radical. There $Q$ is additive, so
+$S^2$ is zero or $m$ times the size of the radical. Thus $|S|\le
+16\sqrt m\le\sqrt L$, and $S$ is divisible by $1024$ since $j>r/2$.
+
+Translate the extra set off $U$. At most $2^{28}m<N$ translations
+meet $U$, and translation preserves the character sum conditions.
+Now $|v|\le2\sqrt L$ at nontrivial frequencies. On these frequencies
+$4v^2$ ranges over an interval of length at most $16L$. In contrast,
+two different odd magnitudes in \eqref{eq:large} give squares more
+than $20L$ apart. The discriminant therefore determines $|v|$ among
+nontrivial characters. The trivial character was already separated
+by the trace.
+
+Apply Lemma~\ref{lem:suff}. At every frequency $|v|\le2L$, so the
+denominator $\delta^2+4v^2$ is between $25L^2$ and $137L^2$, and
+$4v^2/(\delta^2+4v^2)<1/2$. Parseval gives
+$N^{-1}\sum_x v_x^2=m+B_0$. Therefore
+\[
+ 1-\eta=\frac1N\sum_x\frac{4v_x^2}{\delta_x^2+4v_x^2}
+ =\Theta((m+B_0)/L^2)=\Theta(M_*/L^2).
+\]
+
+\smallskip\noindent\textit{Larger cross-layer sets.}
+For $L<M_*\le L^2$ round $\log_4 M_*$ down and clamp it to
+$[\lceil r/2\rceil+3,r-25]$. Call the result $k$ and put $H=2^k$.
+Then $8\sqrt L\le H\le L/2^{25}$ and $H^2=\Theta(M_*)$.
+In a $2k$-dimensional subspace choose coordinates
+$(x,y)\in\F_2^k\times\F_2^k$ with $U$ contained in $y=0$. Use
+$x\cdot y=1$ as the extra set. It misses $C_0$. Summing first
+over $y$ gives the character sum $H(H-1)/2$ on the annihilator of
+the subspace and $\pm H/2$ elsewhere. Both are divisible by $1024$.
+
+On the annihilator $v=H(H-1)/2+B_0>30L$. Off it we have
+$H/2-B_0\le |v|\le H/2+B_0$. The two ranges of $\Delta$ are disjoint
+by \eqref{eq:large}. Within the latter range $4v^2$ varies by at
+most $8HB_0<20L$, so again the discriminant determines $|v|$.
+This proves separation. Off the annihilator the summand in the last
+display is $\Theta(H^2/L^2)$ and less than $1/4$.
+The annihilator has relative size $H^{-2}\le H^2/L^2$.
+Lemma~\ref{lem:suff} now gives the claim.
+\end{proof}
+
+\section{The singular bipartite case}\label{sec:singular}
+
+The construction above always gives nonsingular adjacency matrices.
+For the divisibility argument we need balance of the classes across
+the two sides. We recall a theorem of \cite{jiang} and give a direct
+proof treating the two possible nullities by the same parity bound on
+the squared singular values.
+
+\begin{theorem}[\cite{jiang}]\label{th:singular}
+A connected bipartite graph with singular adjacency matrix has
+$\operatorname{rank}M=2$ exactly for $P_3$ and $C_4$.
+\end{theorem}
+\begin{proof}
+The single vertex has rank one. For a graph with an edge write
+\[
+ A=\begin{pmatrix}0&B\\ B^{\mathsf T}&0\end{pmatrix},
+ \qquad B\in\{0,1\}^{p\times q},\qquad p\le q.
+\]
+Every eigenspace has dimension at most two when $M$ has rank two.
+Indeed for a basis of an $m$-dimensional eigenspace choose $m$
+coordinates giving linearly independent evaluation functionals. Change
+the basis to the dual basis on those coordinates. Its $m$ pointwise
+squares are independent by restriction, and belong to \eqref{eq:products}.
+
+Suppose first that $q>p$. The nullity $p+q-2\operatorname{rank}B$
+is at most two. If $q=p+2$ the two-dimensional kernel is supported
+on the larger side. Its products alone have dimension at least two,
+contradicting the presence of $\mathbf 1$ in $\operatorname{im}M$.
+Thus $q=p+1$ and $B$ has full row rank. For a nonzero kernel vector
+$z$ on the larger side the image is spanned by $\mathbf 1$ and $z\circ z$,
+with the latter extended by zero. All eigenvectors have constant
+absolute value on the smaller side.
+
+When $q=p$, singularity gives one kernel vector on each side. Their
+squares span the image, hence are multiples of the two indicators.
+Again every eigenvector is flat in absolute value on the first side.
+
+In either case $K=BB^{\mathsf T}$ has an orthogonal eigenbasis of sign
+vectors with distinct eigenvalues. In fact for $\lambda>0$ any
+$\lambda$-eigenvector $x$ of $K$ extends to the adjacency eigenvector
+$(x,B^{\mathsf T}x/\sqrt\lambda)$. A subspace all of whose vectors are
+flat in absolute value has dimension at most one, by evaluation at a
+single coordinate. The zero eigenvalue of $K$, when present, is simple
+by the nullity calculation. Each eigenvalue is an integer, by reading
+one coordinate on a sign vector. All have the same parity, since
+modulo two the signs are identical and one can read the same row.
+Finally $K$ has constant diagonal $d$ since its normalized eigenvectors
+have squared entries $1/p$. This $d$ is the common row weight of $B$.
+
+If $q=p+1$ and $p>1$, the $p$ positive eigenvalues have sum at least
+$1+3+\cdots+(2p-1)=p^2$. Thus $d\ge p$, and full row rank excludes
+$d=p+1$. With $d=p$ the single zeros occur in distinct columns, giving
+$K=I+(p-1)J$. Simplicity forces $p=2$. The two rows are then, up to
+permutation, $(1,1,0)$ and $(0,1,1)$. The right kernel vector
+$(1,-1,1)$ has constant square, but the larger side has degrees
+$1,2,1$. This contradicts $\operatorname{diag}(A^2)\in\operatorname{im}M$.
+The remaining size $p=1$ gives $P_3$.
+
+If $q=p$, the zero eigenvalue gives the bound
+$pd\ge0+2+\cdots+2(p-1)=p(p-1)$. Both sides have constant degree
+by their indicator span, hence the same degree. For $d=p-1$ the
+matrix is $J$ minus a permutation matrix, invertible for $p\ge2$.
+For $d=p$ its rank is one, giving $p=2$ by nullity. This is $C_4$.
+Conversely the leaves of $P_3$ form one strong cospectrality class
+and its center the other. In $C_4$ the zero eigenspace is spanned by
+the two opposite-vertex differences, and each nonzero eigenspace is
+flat. Equation~\eqref{eq:products} gives rank two in both cases.
+\end{proof}
+
+\begin{corollary}\label{cor:balance}
+In every other connected bipartite graph of rank-two average mixing,
+the two sides have equal size. If there are exactly two strong
+cospectrality classes, each splits equally between the sides.
+\end{corollary}
+\begin{proof}
+Nonsingularity gives the first claim. The diagonal sign change that
+is positive on one side and negative on the other sends a
+$\theta$-eigenvector to a $-\theta$-eigenvector. Since $\theta\ne0$,
+orthogonality implies that every product in \eqref{eq:products} has
+equal sums on the two sides. Apply this to each class indicator.
+\end{proof}
+
+\section{Restrictions on the two class sizes}\label{sec:orders}
+
+The planes from Lemma~\ref{lem:planes} also impose divisibility.
+We give the details because the small exceptions matter. Throughout
+this section the graph is connected and has two strong cospectrality
+classes. Count a double eigenvalue as a plane, along with the quadratic
+pairs. Every remaining eigenvalue is a simple integer.
+
+\begin{lemma}\label{lem:parity}
+Suppose $j$ pairwise orthogonal planes of the above form use $j$
+sign directions on a class of size $a$.
+If $j=1$ and $a>1$, then $a$ is even.
+If $j=2$ and $a>2$, then $4\mid a$.
+\end{lemma}
+\begin{proof}
+When the directions do not yet span the coordinate space of the class,
+some eigenvector in the orthogonal complement restricts nontrivially
+there, hence supplies another sign direction orthogonal to the others.
+Two orthogonal signs have even length. For three, multiply all three
+coordinatewise by the first. The remaining two signs are balanced
+and mutually orthogonal. The four joint patterns occur equally often.
+\end{proof}
+
+We use two estimates. The minimum sum of squares of $t$ distinct
+integers is $I(t)=\sum_{j=1}^{t}\lfloor j/2\rfloor^2$. For integers
+of one parity the corresponding lower bound is $t(t^2-1)/3$, by
+centering an arithmetic progression of step two. A symmetric integral
+matrix with a full orthogonal basis of sign vectors has constant
+diagonal in its square. For a simple graph this gives regularity.
+Its eigenvalues are integers of a common parity, by evaluation on
+the signs as in Theorem~\ref{th:singular}.
+
+\begin{theorem}\label{th:four}
+For $n\ge7$ each class has size divisible by four.
+\end{theorem}
+\begin{proof}
+There is at least one plane, since $I(n-1)>n^2/4$ for $n\ge7$
+contradicts \eqref{eq:budget} in its absence. The inequality holds
+at $n=7$ and increases strictly in the difference thereafter.
+
+If one class has size one, there is just one plane. The other $b-1$
+eigenvectors are supported on the larger class. These are signs there
+and together with the plane direction diagonalize the induced graph
+on that class. The $b-1$ distinct residual eigenvalues have common
+parity and squared sum at least $(b-1)((b-1)^2-1)/3>b(b-1)$ for $b\ge6$.
+This exceeds the trace of the square. Hence both classes have even
+size by Lemma~\ref{lem:parity}.
+
+If there is only one plane, there are $n-2$ simple integer eigenvalues.
+For even $n\ge10$, $I(n-3)>n^2/4$ contradicts \eqref{eq:budget}.
+For $n=8$, the Perron eigenvalue must be among the simple integers
+since $I(6)=19>16$. The five other simple integers have squared sum
+at most $16$. They are either $-2,-1,0,1,2$, or one endpoint is
+replaced by an integer of magnitude three. In the latter case the
+plane has squared sum at most one. An irrational pair has squared sum
+at least two by its nonzero integral product, and a double zero
+would repeat the listed zero.
+
+For the first set, $\rho$ is an integer at least three. The two
+eigenvalues in the plane have sum $-\rho$ by zero trace. Thus
+\[
+ \rho^2/2\le n\bar d-\rho^2-10\le 8\rho-\rho^2-10,
+\]
+forcing $\rho=3$. Now $2|E(G)|$ is an even integer between $23.5$
+and $24$, so the squared sum on the plane is five. Its roots are
+$-1,-2$, already in the list.
+
+Thus there are at least two planes, and each class of size greater
+than two has size divisible by four. A class of size two would force
+exactly two planes. The other $b-2$ eigenvectors would be supported
+on the other class and, as in the singleton argument, would have
+distinct integral eigenvalues of common parity. Here $4\mid b$ and
+$b\ge8$, so $(b-2)((b-2)^2-1)/3>b(b-1)$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{th:eight}
+If the graph is bipartite and $n>8$, then both class sizes are
+divisible by eight.
+\end{theorem}
+\begin{proof}
+Write $n=2p$, $a=2s$, $b=2t$. Corollary~\ref{cor:balance} gives
+four nonempty intersections of the classes with the two sides, of
+sizes $s,t,s,t$. Theorem~\ref{th:four} makes $s,t$ even.
+Let $D_\pm$ change sign on the second side. It sends a plane to
+another plane by negating both eigenvalues. The two planes are
+different, since otherwise the single sign line on $S$ would be
+preserved by $D_\pm$. This is impossible on a class meeting both
+sides. The planes therefore form pairs. Each pair gives a sign
+direction on each of the four intersections, by adding and
+subtracting a sign vector and its image under $D_\pm$.
+Different pairs yield orthogonal directions.
+
+Let $h$ count the pairs of planes. There are $p-2h$ distinct
+positive integral eigenvalues outside these pairs. If $e$ is the
+edge count, $\rho\ge e/p$, so
+\[
+ \sum_{\substack{\theta>0\\\theta\ne\rho}}\theta^2
+ =e-\rho^2\le p^2/4 .
+\]
+If $h\le1$ this sum is at least $\sum_{j=1}^{p-3}j^2>p^2/4$
+for $p\ge6$. Thus $h\ge2$. The argument of Lemma~\ref{lem:parity}
+on the four intersections now gives divisibility by four whenever
+the intersection size exceeds two. In this argument any additional
+eigenvector orthogonal to a pair of planes is orthogonal to the
+individual intersection directions just constructed.
+
+Suppose $s=2$. Then $h=2$ and the $2p-8$ residual eigenvectors
+are supported on $T$. They and the four plane directions give a
+full orthogonal sign basis for the graph induced on $T$. For
+$p\ge8$ the squared sum of the residual eigenvalues alone is at least
+\[
+ (2p-8)((2p-8)^2-1)/3>(2p-4)(2p-5),
+\]
+again impossible. For $p=6$ the induced graph on $T$ is regular
+bipartite on two sides of size four. It must have two distinct
+positive integral residual eigenvalues of the same parity.
+Degrees at most two have no room for them. Degree four has just
+one positive eigenvalue. In degree three the incidence matrix
+is $J$ minus a permutation matrix and its singular values are
+$3,1,1,1$. The positive eigenvector for three is constant on $T$.
+A residual eigenvector there would have to be orthogonal to the
+strictly positive Perron vector of the original graph, which excludes
+this possibility. The case $t=2$ is identical.
+\end{proof}
+
+\section{Further questions and verification}
+
+What is the smallest possible limit inferior of $n\eta$ over two-class
+graphs? At $k=1$ the single-offset construction gives limiting values
+approximately $657.69$ and $1315.38$ for the nonbipartite and bipartite
+graphs respectively, by Proposition~\ref{prop:limit}. Both leave room
+between the construction and \eqref{eq:penalty}. It would also be
+interesting to decide whether two unequal classes can occur at
+unbounded orders, or whether a connected rank-two example can have
+more than two rows.
+
+The accompanying Lean files verify the Walsh sums of the finite seed,
+the three transitions in Lemma~\ref{lem:induction}, and injectivity of
+the integer signatures for the first regime of Theorem~\ref{th:test}.
+For Theorem~\ref{th:marker}, \texttt{TwoRows.tail\_injective} proves
+injectivity assuming the four-letter truncation modulo $16$, the bound
+on $e$ and its prescribed residue modulo $64$, with the size conditions
+on $H,L$ and $64\mid H$. In both injectivity results $p=k-1$ and
+$q=r-k-1$. The distinguished word for the trivial character is arbitrary.
+For Theorem~\ref{th:reverse}, \texttt{TwoRows.overlap\_decode} recovers
+the word from the signature given equal coupling magnitudes,
+\eqref{eq:bits}, and a common diagonal shift divisible by four.
+The Fourier derivation of \eqref{eq:update}, the realization of the
+offsets and of these hypotheses, the divisor test, the limiting
+calculation and the graph results have paper proofs. An integer program reconstructs connection
+sets and compares their Walsh transforms with the recurrence. Another
+checks the new offsets at $k=22,r=44$. Their correction splits into a
+function of the twelve auxiliary bits and eight final bits, and a
+function of the twelve auxiliary bits and six seed bits times $\beta$.
+Two transforms of sizes $2^{20}$ and $2^{18}$ therefore check the
+residue on all $2^{26}$ relevant frequency choices. For the overlap construction a third
+program checks all $66{,}048$ cases of the eight-bit marker, compares
+the diagonal transforms at $r=6$ and tests sample polar ranks.
+
+The census in \cite{jiang} covers connected bipartite graphs through
+order fourteen. As an independent check on a smaller range, we
+enumerated them through order eight. For a smaller side of size $p$, list
+multisets of nonempty subsets of its vertices as neighborhoods of the
+other side, then test connectivity. Of the $2569$ connected multisets,
+the rank-two cases reduce to five graphs up to isomorphism. In increasing
+order these are $P_3$, $P_4$, $C_4$, a six-cycle with an edge joining
+opposite vertices, and the graph with incidence rows
+$1100,1110,0011,1011$. Only $P_3$ and $C_4$ are singular.
+
+For this check, let $R$ be the matrix of $X\mapsto XA-AX$ on symmetric
+matrices, and let $R_{\rm off}$ restrict the domain to symmetric
+matrices with zero diagonal. The diagonals of the kernel span
+\eqref{eq:products}, since the symmetric commutant consists of arbitrary
+symmetric matrices on the individual eigenspaces. Projection onto the
+diagonal thus gives $\operatorname{rank}M=n-\operatorname{rank}R+
+\operatorname{rank}R_{\rm off}$. The program computes both ranks by
+integer elimination.
+
+\section*{Acknowledgment}
+Astra, an OpenAI AI assistant, selected the question, found the
+constructions and proofs, searched the literature, wrote the manuscript
+and implemented and ran the Lean and arithmetic checks. Nistal's explicit
+recursion led to the use of a single change of multiplier. Liu's
+arithmetic comparison of quadratic blocks and Kuprel's distinction
+between one-dimensional and repeated eigenspaces guided the two parts
+of the argument.
+
+\begin{thebibliography}{99}
+\bibitem{jiang} Codex (OpenAI), G. Jiang (corresponding author),
+\href{https://github.com/xiujiang4/theoretical-physics-notes/tree/3872933004592628053cce94fef16f680885b262}{Finiteness and explicit constructions for quantum walks of average mixing rank two},
+research note, commit \texttt{3872933}, 27 November 2026.
+\bibitem{gg} G. Coutinho, C. Godsil, K. Guo and H. Zhan,
+\href{https://arxiv.org/abs/1709.03591}{A new perspective on the average mixing matrix},
+arXiv:1709.03591 (2017).
+\bibitem{cg} G. Coutinho and K. Guo,
+\href{https://doi.org/10.1515/spma-2024-0025}{Selected open problems in continuous-time quantum walks},
+\emph{Special Matrices} \textbf{12} (2024), 20240025, published Open Problem 4.1.
+\bibitem{gao} X. Gao and Y. Luo,
+\href{https://doi.org/10.1016/j.laa.2009.12.040}{The spectrum of semi-Cayley graphs over abelian groups},
+\emph{Linear Algebra Appl.} \textbf{432} (2010), 2974--2983.
+\bibitem{ggs} C. Godsil, K. Guo and M. Sobchuk,
+\href{https://arxiv.org/abs/1910.02039}{Diagonal entries of the average mixing matrix},
+arXiv:1910.02039 (2019), Section 9.
+\bibitem{gv} G. van der Geer and M. van der Vlugt,
+\href{https://arxiv.org/abs/alg-geom/9412011}{Quadratic forms, generalized Hamming weights of codes and curves with many points},
+arXiv:alg-geom/9412011 (1994), Section 2.
+\bibitem{gs} C. Godsil and J. Smith,
+\href{https://arxiv.org/abs/1709.07975}{Strongly cospectral vertices},
+arXiv:1709.07975 (2017).
+\bibitem{kang} M. Kang,
+\href{https://arxiv.org/abs/2610.27498}{On entries of spectral decompositions and applications},
+arXiv:2610.27498 (2026), Theorem 3.8.
+\bibitem{kuprel} B. Kuprel,
+\href{https://github.com/Kuprel/oqm-a57/tree/b4097afc161076627dab81bcf77303238e5efa63}{Rank two and full rank in quantum walks},
+research note and Lean files, commit \texttt{b4097af} (2026).
+\bibitem{liu} B. Liu,
+\href{https://doi.org/10.5281/zenodo.24995075}{Polynomial-size graphs with perfect state transfer and graphs with rank-two average mixing},
+preprint, 9 December 2026, Theorem 2.
+\bibitem{nistal} J. Nistal,
+\href{https://github.com/n1stal/conjecture-lab/blob/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/rank-two-average-mixing/PROOF.md}{Infinitely many connected rank-two average-mixing graphs},
+research note, commit \texttt{eebcfda}, 9 December 2026.
+\bibitem{oqp} Open Quantum Problems,
+\href{https://openquantumproblems.com/p/A57}{A57, Rank of the average mixing matrix of a continuous-time quantum walk},
+accessed 18 December 2026.
+\bibitem{spark} sparklesviii23,
+\href{https://github.com/sparklesviii23/solved-conjectures/blob/79b270aeb5a2885c9676989e576f99373b3fab9a/results/graph-theory/coutinho-guo-2024-open-problem-4-1/paper.tex}{Infinitely many connected graphs with average mixing matrix of rank two},
+\emph{Solved conjectures}, item 103, commit \texttt{79b270a}, 14 December 2026.
+\end{thebibliography}
+\end{document}
